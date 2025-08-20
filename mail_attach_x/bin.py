@@ -12,11 +12,34 @@ CONTEXT_SETTINGS = dict(
     max_content_width=120,
 )
 
+
+epilog = click.style('''
+\n\b
+example:
+    # with username, password and server
+    mail_attach_x -u user@domain.com -p password -s imap.domain.com
+\b
+    # with config file
+    mail_attach_x -c config.ini
+\b
+    # specify number of days to search
+    mail_attach_x --ndays 7
+\b
+    # specify output directory
+    mail_attach_x -O output
+\b
+    # unzip zip attachments
+    mail_attach_x --unzip
+
+\x1b[3;30mcontact: {author} <{author_email}>\x1b[0m
+''', fg='yellow').format(**version_info)
+
+
 @click.command(
     name=version_info['prog'],
     help=click.style(version_info['desc'], italic=True, fg='cyan', bold=True),
     context_settings=CONTEXT_SETTINGS,
-    # no_args_is_help=True,
+    epilog=epilog,
 )
 @click.option('-u', '--username', help='username for login')
 @click.option('-p', '--password', help='password for login')
