@@ -1,0 +1,4 @@
+click
+loguru
+imapclient
+python-dateutil
